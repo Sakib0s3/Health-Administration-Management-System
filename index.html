@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Health Administration System - Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #E6ECEC;
+            background-image: url('images/charcoal_sketch.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-container {
+            background: #FFFFFF;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+            border: 1px solid #007B82;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #00555B;
+            font-size: 24px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            background-color: #F5F9F9;
+            border: 1px solid #007B82;
+            border-radius: 5px;
+            color: #333333;
+            font-size: 14px;
+        }
+        button {
+            background: #00555B;
+            color: #FFFFFF;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #007B82;
+        }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #00555B;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        a:hover {
+            color: #007B82;
+        }
+        .error {
+            display: none;
+            color: #DC3545;
+            font-size: 13px;
+            margin: 0 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+        <p class="error" id="loginError">Invalid username, password or role.</p>
+        <form action="login.php" method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <select name="role" required>
+                <option value="">Select Role</option>
+                <option value="admin">Admin</option>
+                <option value="doctor">Doctor</option>
+                <option value="patient">Patient</option>
+            </select>
+            <button type="submit">Login</button>
+        </form>
+        <a href="register.php">Register</a>
+    </div>
+    <script>
+        if (location.search.indexOf('error=1') !== -1) {
+            document.getElementById('loginError').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
